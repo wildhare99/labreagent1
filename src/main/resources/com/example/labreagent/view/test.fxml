@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.labreagent.view.controllers.TestController"
+            fitToWidth="true">
+
+    <VBox spacing="10">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Поиск:"/>
+            <TextField fx:id="searchField" promptText="Введите результат или техника..." HBox.hgrow="ALWAYS"/>
+            <Button text="Найти" onAction="#handleSearch"/>
+            <Button text="Завершить" onAction="#handleMarkCompleted"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+            <Button text="Неудачно" onAction="#handleMarkFailed"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+        </HBox>
+
+        <TableView fx:id="testTable" VBox.vgrow="ALWAYS" prefHeight="200">
+            <columns>
+                <TableColumn fx:id="experimentColumn" text="Эксперимент" minWidth="150" prefWidth="200"/>
+                <TableColumn fx:id="reagentColumn" text="Реактив" minWidth="150" prefWidth="200"/>
+                <TableColumn fx:id="quantityColumn" text="Количество" minWidth="80" prefWidth="100"/>
+                <TableColumn fx:id="resultColumn" text="Результат" minWidth="100" prefWidth="150"/>
+                <TableColumn fx:id="statusColumn" text="Статус" minWidth="100" prefWidth="120"/>
+            </columns>
+        </TableView>
+
+        <GridPane hgap="10" vgap="10" prefWidth="800">
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" minWidth="150" prefWidth="200"/>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="200" prefWidth="300"/>
+                <ColumnConstraints halignment="RIGHT" minWidth="150" prefWidth="200"/>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="200" prefWidth="300"/>
+            </columnConstraints>
+
+            <!-- Левая колонка -->
+            <Label text="Эксперимент:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="experimentComboBox" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Реактив:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="reagentComboBox" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Количество:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="quantityField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Статус:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="statusComboBox" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Техник:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="technicianField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+            <!-- Правая колонка -->
+            <Label text="Температура (°C):" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="temperatureField" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Влажность (%):" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="humidityField" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <Label text="Результат:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <TextArea fx:id="resultField" GridPane.rowIndex="3" GridPane.columnIndex="2"
+                      GridPane.rowSpan="2" GridPane.columnSpan="2"
+                      prefRowCount="4" wrapText="true" prefWidth="300"/>
+        </GridPane>
+
+        <VBox spacing="5">
+            <Label text="Примечания:" style="-fx-font-weight: bold;"/>
+            <TextArea fx:id="notesField" prefRowCount="3" wrapText="true"/>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER">
+            <Button text="Добавить" onAction="#handleAddTest" prefWidth="100"/>
+            <Button text="Обновить" onAction="#handleUpdateTest" prefWidth="100"/>
+            <Button text="Удалить" onAction="#handleDeleteTest"
+                    style="-fx-background-color: #ff4444; -fx-text-fill: white;" prefWidth="100"/>
+        </HBox>
+    </VBox>
+</ScrollPane>

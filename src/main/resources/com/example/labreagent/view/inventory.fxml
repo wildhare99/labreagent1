@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.labreagent.view.controllers.InventoryController"
+            fitToWidth="true">
+
+    <VBox spacing="10">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+
+        <!-- Панель поиска -->
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #f8f9fa; -fx-padding: 10; -fx-border-color: #dee2e6; -fx-border-radius: 4;">
+            <Label text="Поиск:" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="searchField" promptText="Введите местоположение..." HBox.hgrow="ALWAYS"/>
+            <Button text="Найти" onAction="#handleSearch" style="-fx-background-color: #007bff; -fx-text-fill: white;"/>
+            <Button text="Пополнить" onAction="#handleRestock"
+                    style="-fx-background-color: #28a745; -fx-text-fill: white;"/>
+        </HBox>
+
+        <!-- Таблица -->
+        <VBox spacing="5">
+            <Label text="Список инвентаря" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #495057;"/>
+            <TableView fx:id="inventoryTable" VBox.vgrow="ALWAYS" prefHeight="250"
+                       style="-fx-background-color: white; -fx-border-color: #ced4da; -fx-border-radius: 4;">
+                <columns>
+                    <TableColumn fx:id="reagentNameColumn" text="Реактив" minWidth="200"/>
+                    <TableColumn fx:id="quantityColumn" text="Количество" minWidth="100"/>
+                    <TableColumn fx:id="locationColumn" text="Место хранения" minWidth="200"/>
+                    <TableColumn fx:id="lastRestockColumn" text="Последнее пополнение" minWidth="150"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Форма ввода -->
+        <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #ced4da; -fx-border-radius: 4; -fx-padding: 15;">
+            <Label text="Редактирование инвентаря" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #495057;"/>
+
+            <GridPane hgap="15" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="120" prefWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="200" prefWidth="250"/>
+                    <ColumnConstraints halignment="RIGHT" minWidth="120" prefWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="200" prefWidth="250"/>
+                </columnConstraints>
+
+                <!-- Основная информация -->
+                <Label text="Реактив:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="reagentComboBox" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Количество:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="quantityField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Точка заказа:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="reorderPointField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <!-- Дополнительная информация -->
+                <Label text="Оптимальное количество:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="optimalQuantityField" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Место хранения:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="locationField" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Номер партии:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <TextField fx:id="batchNumberField" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+            </GridPane>
+        </VBox>
+
+        <!-- Панель кнопок -->
+        <HBox spacing="15" alignment="CENTER" style="-fx-padding: 10;">
+            <Button text="Добавить" onAction="#handleAddInventory"
+                    style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-width: 120;"/>
+            <Button text="Обновить" onAction="#handleUpdateInventory"
+                    style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-width: 120;"/>
+            <Button text="Удалить" onAction="#handleDeleteInventory"
+                    style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-width: 120;"/>
+        </HBox>
+    </VBox>
+</ScrollPane>
